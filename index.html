@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Attempt</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  transition: background 1.5s ease;
+}
+
+#door {
+  font-size: 80px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+#text {
+  margin-top: 20px;
+  font-size: 22px;
+  min-height: 40px;
+  letter-spacing: 1px;
+}
+
+#final {
+  position: absolute;
+  font-size: 48px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  text-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+.sub {
+  font-size: 20px;
+  margin-top: 10px;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.flower {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="door">🚪</div>
+<div id="text">knock.</div>
+<div id="final">you. obviously.</div>
+<div class="sub" id="subtext">did you really think I'd come empty handed?</div>
+
+<script>
+let knocks = 0;
+const door = document.getElementById("door");
+const text = document.getElementById("text");
+const final = document.getElementById("final");
+const sub = document.getElementById("subtext");
+
+door.addEventListener("click", function() {
+  knocks++;
+
+  // Grow door
+  door.style.fontSize = (80 + knocks * 6) + "px";
+
+  // Shake harder each time
+  let intensity = knocks * 3;
+  door.style.transform = "translate(" + (Math.random()*intensity-intensity/2) + "px," +
+                                   (Math.random()*intensity-intensity/2) + "px)";
+
+  if (knocks === 1) text.innerHTML = "knock.";
+  if (knocks === 2) text.innerHTML = "knock knock.";
+  if (knocks === 3) text.innerHTML = "knock knock knock.";
+  if (knocks === 4) text.innerHTML = "who's there?";
+  if (knocks === 5) text.innerHTML = "flower delivery.";
+  if (knocks === 6) text.innerHTML = "for who?";
+  if (knocks === 7) grandReveal();
+});
+
+function grandReveal() {
+
+  door.style.display = "none";
+  text.innerHTML = "";
+
+  setTimeout(function() {
+
+    document.body.style.background =
+      "radial-gradient(circle at center, #ffc0cb, #ff69b4)";
+
+    // Explosion burst
+    for (let i = 0; i < 120; i++) {
+      let flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = ["🌸","🌷","🌼"][Math.floor(Math.random()*3)];
+      flower.style.left = "50%";
+      flower.style.top = "50%";
+
+      let x = (Math.random() - 0.5) * window.innerWidth;
+      let y = (Math.random() - 0.5) * window.innerHeight;
+
+      flower.style.transform = "translate(" + x + "px," + y + "px)";
+      flower.style.transition = "all 1s ease-out";
+      document.body.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 1000);
+    }
+
+    // Reveal text
+    setTimeout(function() {
+      final.style.opacity = 1;
+      sub.style.opacity = 1;
+      startFloatingFlowers();
+    }, 700);
+
+  }, 600);
+}
+
+function startFloatingFlowers() {
+  setInterval(function() {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = ["🌸","🌷","🌼"][Math.floor(Math.random()*3)];
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animation = "float 6s linear forwards";
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 6000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
